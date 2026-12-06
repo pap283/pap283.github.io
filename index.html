@@ -126,7 +126,19 @@
     color: var(--muted); font-size: 0.85rem; padding: 24px;
   }
 
+  /* Headshot */
+  .hero-wrap { display: flex; align-items: center; justify-content: space-between; gap: 48px; }
+  .hero-text { flex: 1; min-width: 0; }
+  .headshot {
+    flex: 0 0 240px; width: 240px; height: 240px; border-radius: 50%;
+    overflow: hidden; position: relative; border: 4px solid #fff;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  }
+  .headshot img { position: absolute; left: 50%; top: 50%; width: 140%; height: auto; transform: translate(-50%, -50%); }
+
   @media (max-width: 640px) {
+    .hero-wrap { flex-direction: column-reverse; align-items: flex-start; gap: 28px; }
+    .headshot { flex-basis: auto; width: 160px; height: 160px; }
     nav ul { gap: 14px; }
     .nav-inner { flex-direction: column; align-items: flex-start; gap: 8px; }
     section { padding-top: 56px; }
@@ -155,6 +167,8 @@
 
   <!-- Personal Statement -->
   <section class="hero" id="about">
+    <div class="hero-wrap">
+    <div class="hero-text">
     <div class="eyebrow">Finance &amp; Computer Science · Rutgers Business School</div>
     <h1>Pari Patel</h1>
     <p class="statement">
@@ -167,7 +181,11 @@
     </div>
     <div class="btns">
       <a class="btn primary" href="#projects">View Projects</a>
+      <a class="btn ghost" href="Pari_Patel_Resume.pdf" download>Download Resume</a>
       <a class="btn ghost" href="https://www.linkedin.com/in/pari-patel-b9a823271" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    </div>
+    <div class="headshot"><img src="Screenshot%202026-12-06%20at%206.42.42PM.png" alt="Headshot of Pari Patel"></div>
     </div>
   </section>
 
