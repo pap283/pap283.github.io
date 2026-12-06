@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pari Patel | Finance & Computer Science</title>
+<meta name="description" content="Portfolio of Pari Patel, Finance and Computer Science student at Rutgers Business School building AI-powered tools for financial research.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf8f5;
+    --surface: #ffffff;
+    --ink: #1c1d21;
+    --muted: #5d6170;
+    --line: #e6e2dc;
+    --accent: #1f4e79;
+    --accent-soft: #e8eef5;
+    --max: 960px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    font-size: 16px;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* Nav */
+  header.nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(250, 248, 245, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    max-width: var(--max); margin: 0 auto; padding: 14px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .brand { font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 1.15rem; color: var(--ink); }
+  .brand:hover { text-decoration: none; }
+  nav ul { list-style: none; display: flex; gap: 22px; flex-wrap: wrap; }
+  nav a { color: var(--muted); font-size: 0.92rem; font-weight: 500; }
+  nav a:hover { color: var(--accent); text-decoration: none; }
+
+  main { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  section { padding: 72px 0 24px; }
+  .eyebrow {
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 10px;
+  }
+  h1, h2, h3 { font-family: "Fraunces", Georgia, serif; font-weight: 600; line-height: 1.2; }
+  h2 { font-size: 1.9rem; margin-bottom: 28px; }
+
+  /* Hero */
+  .hero { padding: 96px 0 56px; }
+  .hero h1 { font-size: clamp(2.6rem, 6vw, 3.8rem); margin-bottom: 18px; }
+  .statement {
+    font-size: clamp(1.15rem, 2.2vw, 1.4rem);
+    color: var(--muted); max-width: 720px; margin-bottom: 30px;
+  }
+  .statement strong { color: var(--ink); font-weight: 600; }
+  .meta { display: flex; flex-wrap: wrap; gap: 10px 22px; color: var(--muted); font-size: 0.95rem; margin-bottom: 30px; }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: 11px 20px; border-radius: 8px;
+    font-weight: 500; font-size: 0.95rem; border: 1px solid var(--accent);
+  }
+  .btn.primary { background: var(--accent); color: #fff; }
+  .btn.ghost { color: var(--accent); background: transparent; }
+  .btn:hover { text-decoration: none; opacity: 0.9; }
+
+  /* Skills */
+  .skill-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 12px; padding: 24px;
+  }
+  .card h3 { font-size: 1.1rem; margin-bottom: 14px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    background: var(--accent-soft); color: var(--accent);
+    font-size: 0.86rem; font-weight: 500; padding: 5px 12px; border-radius: 999px;
+  }
+  .card ul { list-style: none; }
+  .card li { padding: 4px 0; color: var(--muted); font-size: 0.95rem; }
+  .card li strong { color: var(--ink); font-weight: 500; }
+
+  /* Projects */
+  .projects { display: grid; gap: 20px; }
+  .project { display: grid; grid-template-columns: 1fr; gap: 10px; padding: 28px; }
+  .project-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .project h3 { font-size: 1.3rem; margin: 0; }
+  .when { color: var(--muted); font-size: 0.88rem; white-space: nowrap; }
+  .org { color: var(--accent); font-weight: 500; font-size: 0.92rem; }
+  .project p { color: var(--muted); }
+  .project ul { margin: 4px 0 6px 18px; color: var(--muted); }
+  .project ul li { padding: 3px 0; }
+  .project .tags { margin-top: 6px; }
+  .project .link { font-weight: 500; font-size: 0.93rem; margin-top: 4px; }
+
+  /* Experience timeline */
+  .timeline { border-left: 2px solid var(--line); padding-left: 24px; display: grid; gap: 28px; }
+  .tl-item { position: relative; }
+  .tl-item::before {
+    content: ""; position: absolute; left: -31px; top: 8px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--bg); border: 2px solid var(--accent);
+  }
+  .tl-item h3 { font-size: 1.1rem; }
+  .tl-item .sub { color: var(--muted); font-size: 0.92rem; margin-bottom: 6px; }
+  .tl-item p { color: var(--muted); font-size: 0.95rem; }
+
+  /* Contact */
+  .contact { text-align: center; padding-bottom: 72px; }
+  .contact p { color: var(--muted); max-width: 520px; margin: 0 auto 26px; }
+  .contact .btns { justify-content: center; }
+
+  footer {
+    border-top: 1px solid var(--line); text-align: center;
+    color: var(--muted); font-size: 0.85rem; padding: 24px;
+  }
+
+  @media (max-width: 640px) {
+    nav ul { gap: 14px; }
+    .nav-inner { flex-direction: column; align-items: flex-start; gap: 8px; }
+    section { padding-top: 56px; }
+    .hero { padding-top: 56px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">Pari Patel</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Personal Statement -->
+  <section class="hero" id="about">
+    <div class="eyebrow">Finance &amp; Computer Science · Rutgers Business School</div>
+    <h1>Pari Patel</h1>
+    <p class="statement">
+      I'm a <strong>Finance and Computer Science student</strong> who builds
+      <strong>AI-powered data tools</strong> that help investors and businesses make faster, better-informed decisions.
+    </p>
+    <div class="meta">
+      <span>📍 New Jersey</span>
+      <span>🎓 B.S. Finance, Double Major in Computer Science · May 2028</span>
+    </div>
+    <div class="btns">
+      <a class="btn primary" href="#projects">View Projects</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/pari-patel-b9a823271" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <div class="eyebrow">What I bring</div>
+    <h2>Skills</h2>
+    <div class="skill-grid">
+      <div class="card">
+        <h3>Programming &amp; Data</h3>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">SQL</span>
+          <span class="tag">Java</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">HTML</span>
+          <span class="tag">PySpark</span>
+          <span class="tag">AWS</span>
+          <span class="tag">Excel</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>AI &amp; Analytics</h3>
+        <div class="tags">
+          <span class="tag">LLM APIs</span>
+          <span class="tag">Prompt Engineering</span>
+          <span class="tag">Multi-Agent Workflows</span>
+          <span class="tag">Machine Learning</span>
+          <span class="tag">Time-Series Analysis</span>
+          <span class="tag">Data Visualization</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Finance &amp; Business</h3>
+        <div class="tags">
+          <span class="tag">Financial Analysis</span>
+          <span class="tag">Quantitative Research</span>
+          <span class="tag">Competitive &amp; Market Analysis</span>
+          <span class="tag">Product Strategy</span>
+          <span class="tag">Budgeting</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Certifications &amp; Languages</h3>
+        <ul>
+          <li><strong>Python Institute</strong> PCAP &amp; PCPP1</li>
+          <li><strong>Bloomberg</strong> Finance Fundamentals &amp; Market Concepts</li>
+          <li><strong>Fluent in</strong> English, Gujarati, Hindi</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <div class="eyebrow">Selected work</div>
+    <h2>Projects</h2>
+    <div class="projects">
+
+      <article class="card project">
+        <div class="project-top">
+          <h3>Alternative Data Signal Research Pipeline</h3>
+          <span class="when">Sep 2026 – Present</span>
+        </div>
+        <div class="org">MetaSense Inc. · Independent Research</div>
+        <p>
+          An independent research project testing whether nontraditional and alternative data signals can
+          compete with established quantitative methods like factor models, technical analysis, and earnings prediction.
+        </p>
+        <ul>
+          <li>Python pipeline that pulls market and company data through APIs and engineers time-series features</li>
+          <li>Feeds statistical and machine learning models into an automated reporting layer</li>
+          <li>Backed by a literature review on financial forecasting that sets benchmarks for side-by-side model comparison</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">Python</span><span class="tag">APIs</span><span class="tag">Machine Learning</span><span class="tag">Time Series</span>
+        </div>
+        <a class="link" href="https://www.linkedin.com/in/pari-patel-b9a823271" target="_blank" rel="noopener">Ask me about this work on LinkedIn →</a>
+      </article>
+
+      <article class="card project">
+        <div class="project-top">
+          <h3>AI-Powered Investment Research Product</h3>
+          <span class="when">May 2026 – Aug 2026</span>
+        </div>
+        <div class="org">MetaSense Inc. · AI &amp; Product Strategy</div>
+        <p>
+          Helped shape a new AI research product by studying where incumbent financial data platforms leave analysts underserved,
+          then designing how the product's AI would fill those gaps.
+        </p>
+        <ul>
+          <li>Designed analytical frameworks for 11 industry sectors, each tied to the KPIs and risks that drive that industry</li>
+          <li>Mapped a multi-agent AI workflow covering research, analysis, and reporting</li>
+          <li>Wrote product proposals and build plans covering data sources, NLP-based earnings call analysis, validation, and a phased MVP roadmap</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">LLMs</span><span class="tag">Multi-Agent AI</span><span class="tag">NLP</span><span class="tag">Product Strategy</span>
+        </div>
+        <a class="link" href="https://www.linkedin.com/in/pari-patel-b9a823271" target="_blank" rel="noopener">Ask me about this work on LinkedIn →</a>
+      </article>
+
+      <article class="card project">
+        <div class="project-top">
+          <h3>AI Workflow Automation &amp; Analytics</h3>
+          <span class="when">May 2025 – Aug 2025</span>
+        </div>
+        <div class="org">Kaizen Technologies Inc. · Data Analyst &amp; Digital Operations</div>
+        <p>
+          Built and deployed AI-powered workflow pipelines that removed manual, repetitive steps from day-to-day operations,
+          and turned web and social data into insights the team could act on.
+        </p>
+        <ul>
+          <li>Cut operational costs by <strong>$25K per year</strong> by reducing manual labor and redundant processes</li>
+          <li>Built visualizations and reports from website and social metrics that helped grow audience reach by <strong>~15%</strong></li>
+          <li>Migrated 100+ records into an electronic filing system and optimized SQL queries for faster retrieval</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">AI Automation</span><span class="tag">SQL</span><span class="tag">Data Visualization</span>
+        </div>
+        <a class="link" href="https://www.linkedin.com/in/pari-patel-b9a823271" target="_blank" rel="noopener">Ask me about this work on LinkedIn →</a>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- Experience & Leadership -->
+  <section id="experience">
+    <div class="eyebrow">Background</div>
+    <h2>Experience &amp; Leadership</h2>
+    <div class="timeline">
+      <div class="tl-item">
+        <h3>Independent Research Analyst</h3>
+        <div class="sub">MetaSense Inc. · Sep 2026 – Present</div>
+        <p>Researching alternative data signals against established quantitative forecasting methods.</p>
+      </div>
+      <div class="tl-item">
+        <h3>AI &amp; Product Strategy Intern</h3>
+        <div class="sub">MetaSense Inc. · May 2026 – Aug 2026</div>
+        <p>Competitive analysis, sector frameworks, and MVP planning for an AI investment research product.</p>
+      </div>
+      <div class="tl-item">
+        <h3>Data Analyst &amp; Digital Operations Intern</h3>
+        <div class="sub">Kaizen Technologies Inc. · May 2025 – Aug 2025</div>
+        <p>AI workflow automation, web and social analytics, and SQL optimization.</p>
+      </div>
+      <div class="tl-item">
+        <h3>Vice President &amp; Treasurer</h3>
+        <div class="sub">Rutgers RAAG (A Cappella) · Sep 2026 – Present</div>
+        <p>Run the budget and fundraising, lead a 16-member team, and book and coordinate performances.</p>
+      </div>
+      <div class="tl-item">
+        <h3>Social Committee Member</h3>
+        <div class="sub">Gujarati Student Association (GuSA), Rutgers · Sep 2024 – Present</div>
+        <p>Secured a $1,000 sponsorship from IHO Hotels and manage content across 3 social platforms.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <div class="eyebrow">Get in touch</div>
+    <h2>Let's connect</h2>
+    <p>I'm interested in roles at the intersection of finance, data, and AI. Feel free to reach out.</p>
+    <div class="btns">
+      <a class="btn primary" href="mailto:pari13.ap@gmail.com">Email Me</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/pari-patel-b9a823271" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>© 2026 Pari Patel · Built with HTML &amp; CSS, hosted on GitHub Pages</footer>
+
+</body>
+</html>
